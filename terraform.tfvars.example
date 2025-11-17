@@ -1,11 +1,11 @@
-alias_prefix    = "logs/kms"
+alias_prefix    = "logs_encrypt_key"
 key_admin_arns  = [
-  "arn:aws:iam::031047417365:role/SecurityTeam",
+  "arn:aws:iam::111111111111111:role/admin",
 ]
 
 account_region_configs = {
   prod = {
-    default_cloudwatch_logs_account_id = "031047417365"
+    default_cloudwatch_logs_account_id = "111111111111111"
     regions = {
       "us-east-1" = {
         provider_alias          = "use1"
@@ -20,7 +20,7 @@ account_region_configs = {
       "us-west-2" = {
         provider_alias             = "usw2"
         key_description            = "CloudWatch Logs CMK in us-west-2"
-        cloudwatch_logs_account_id = "031047417365"
+        cloudwatch_logs_account_id = "111111111111111"
       }
     }
   }
