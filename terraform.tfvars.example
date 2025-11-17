@@ -1,0 +1,27 @@
+alias_prefix    = "logs/kms"
+key_admin_arns  = [
+  "arn:aws:iam::031047417365:role/SecurityTeam",
+]
+
+account_region_configs = {
+  prod = {
+    default_cloudwatch_logs_account_id = "031047417365"
+    regions = {
+      "us-east-1" = {
+        provider_alias          = "use1"
+        key_description         = "CloudWatch Logs CMK in us-east-1"
+        deletion_window_in_days = 7
+      }
+      "us-east-2" = {
+        provider_alias          = "use2"
+        key_description         = "CloudWatch Logs CMK in us-east-2"
+        deletion_window_in_days = 7
+      }
+      "us-west-2" = {
+        provider_alias             = "usw2"
+        key_description            = "CloudWatch Logs CMK in us-west-2"
+        cloudwatch_logs_account_id = "031047417365"
+      }
+    }
+  }
+}
